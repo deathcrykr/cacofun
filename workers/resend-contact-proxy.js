@@ -1,5 +1,6 @@
-const PLACEHOLDER_API_KEY = "REPLACE_WITH_REAL_RESEND_API_KEY";
 const ALLOWED_ORIGINS = new Set([
+  "https://caco.kr",
+  "https://www.caco.kr",
   "https://caco.fun",
   "https://www.caco.fun"
 ]);
@@ -18,10 +19,11 @@ function isAllowedOrigin(origin) {
 }
 
 function createCorsHeaders(origin) {
-  const allowedOrigin = isAllowedOrigin(origin) ? origin : "https://caco.fun";
+  const allowedOrigin = isAllowedOrigin(origin) ? origin : "https://caco.kr";
 
   return {
     "Access-Control-Allow-Origin": allowedOrigin,
+    "Vary": "Origin",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     "Content-Type": "application/json; charset=utf-8"
@@ -55,7 +57,7 @@ function isValidEmail(value) {
 
 export default {
   async fetch(request, env) {
-    const origin = request.headers.get("Origin") || "https://caco.fun";
+    const origin = request.headers.get("Origin") || "https://caco.kr";
 
     if (request.method === "OPTIONS") {
       return new Response(null, {
@@ -68,9 +70,9 @@ export default {
       return json(origin, { error: "Method not allowed." }, 405);
     }
 
-    const resendApiKey = env.RESEND_API_KEY || PLACEHOLDER_API_KEY;
+    const resendApiKey = env.RESEND_API_KEY;
 
-    if (resendApiKey === PLACEHOLDER_API_KEY) {
+    if (!resendApiKey) {
       return json(origin, {
         error: "Set your real Resend API key in the worker secret `RESEND_API_KEY`."
       }, 500);
@@ -112,7 +114,7 @@ export default {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          from: "CACO Contact <onboarding@resend.dev>",
+          from: "CACO Contact <contact@caco.kr>",
           to: ["travis@caco.kr"],
           subject: `[CACO Contact] ${name}`,
           reply_to: email,
