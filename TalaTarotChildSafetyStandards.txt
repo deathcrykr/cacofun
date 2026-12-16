@@ -1,6 +1,6 @@
-Tala Tarot Child Safety Standards
+Yo! Child Safety Standards (CACO)
 
-CACO prohibits child sexual abuse and exploitation (CSAE) on Tala Tarot. Child sexual abuse material (CSAM), sexualization of children, grooming, enticement or coercion for sexual exploitation, and any activity that promotes such conduct are not allowed. These standards apply to both user input and AI-generated responses.
+CACO prohibits child sexual abuse and exploitation (CSAE) on Yo! (com.caco.yochat). Child sexual abuse material (CSAM), sexualization of children, grooming, enticement or coercion for sexual exploitation, and any activity that promotes such conduct are not allowed. These standards apply to messages, media, profiles and other content shared by users, and to AI-generated responses.
 
 Please report child safety concerns to travis@caco.kr. Include the app name, the time of the incident, and only the information needed to help us identify the issue. Do not copy or attach illegal content, passwords, or authentication credentials.
 
